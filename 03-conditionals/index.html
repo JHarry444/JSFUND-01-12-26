@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals</title>
+
+    <script>
+        // flow of control - allows you to control how often and under what conditions certain code is executed
+
+        let speed = 20; // example variable for speed
+        if (speed > 70) {
+            // runs if condition is true
+            console.log("You are going too fast!");
+        } else if (speed < 25) {
+            console.log("You are going too slow!");
+            // runs if speed is less than 25
+        } else {
+            // runs if condition is false
+            console.log("You are driving at a safe speed.");
+        }
+
+        const dayOfWeek = 1;
+
+        switch (dayOfWeek) {
+            case 0:
+                console.log("It's Sunday!");
+                break; // breaks stop the switch from falling through into the following cases
+            case 1:
+                console.log("It's Monday!");
+                break;
+            case 2:
+                console.log("It's Tuesday!");
+                break;
+            case 3:
+                console.log("It's Wednesday!");
+                break;
+            case 4:
+                console.log("It's Thursday!");
+                break;
+            case 5:
+                console.log("It's Friday!");
+                break;
+            case 6:
+                console.log("It's Saturday!");
+                break;
+            default:
+                console.log("It's another day of the week.");
+        }
+        // Removed the if-else chain as it is replaced by the switch statement above.
+
+        let speed2 = 80;
+        let status = speed2 > 70 ? "You are going too fast!" : "You are driving at a safe speed."
+
+        console.log(status);
+    </script>
+</head>
+
+<body>
+    <h1>
+        Conditionals
+    </h1>
+</body>
+
+</html>
