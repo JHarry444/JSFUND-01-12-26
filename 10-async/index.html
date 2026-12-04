@@ -38,7 +38,27 @@
         </section>
     </div>
     <script>
+        // when the page loads, fetch the trainers
 
+        // create a new XMLHttpRequest object
+        const req = new XMLHttpRequest();
+        // configure the request (method, URL)
+        req.open("GET", "http://localhost:3000/trainers");
+        // create the response handler
+        req.onreadystatechange = function () {
+            // check if the request is complete and successful
+            if (this.readyState === 4 && this.status === 200) {
+                console.log("Request successful");
+                // parse the JSON response and display it in the output element
+                const json = JSON.parse(this.responseText);
+                document.getElementById("output").textContent = JSON.stringify(json, null, 2);
+                // if the request is complete and NOT successful, handle the error
+            } else if (this.readyState === 4 && this.status !== 200) {
+                console.error("Request failed with status", this.status);
+            }
+        }
+        // send the request
+        req.send();
     </script>
 </body>
 
