@@ -18,7 +18,7 @@
         </section>
         <section>
             <h2>Form</h2>
-            <form>
+            <form id="trainerForm">
                 <label for="trainerName">Name</label>
                 <input type="text" name="name" id="trainerName" required minlength="3" maxlength="10">
                 <br>
@@ -26,7 +26,7 @@
                 <input type="number" name="age" id="trainerAge" required min="18" max="100">
                 <br>
                 <label for="trainerSpecialism">Specialism</label>
-                <select name="age" id="trainerSpecialism" required>
+                <select name="specialism" id="trainerSpecialism" required>
                     <option value="" selected>--Please select a specialism--</option>
                     <option value="java">JAVA</option>
                     <option value="web">WEB</option>
@@ -39,40 +39,43 @@
     </div>
     <script>
         // when the page loads, fetch the trainers
-
-        const response = new Promise((resolve, reject) => {
-            // create a new XMLHttpRequest object
-            const req = new XMLHttpRequest();
-            // configure the request (method, URL)
-            req.open("GET", "http://localhost:3000/trainers");
-            // create the response handler
-            req.onreadystatechange = function () {
-                // check if the request is complete and successful
-                if (this.readyState === 4 && this.status === 200) {
-                    console.log("Request successful");
-                    // resolve the promise with the parsed JSON response
-                    // resolve -> function called when the promise is fulfilled successfully
-                    resolve(JSON.parse(this.responseText));
-                    // if the request is complete and NOT successful, handle the error
-                } else if (this.readyState === 4 && this.status !== 200) {
-                    console.error("Request failed with status", this.status);
-                    // reject -> function called when the promise is rejected due to an error
-                    reject({ status: this.status, message: this.statusText });
+        function fetchTrainers() {
+            const response = new Promise((resolve, reject) => {
+                // create a new XMLHttpRequest object
+                const req = new XMLHttpRequest();
+                // configure the request (method, URL)
+                req.open("GET", "http://localhost:3000/trainers");
+                // create the response handler
+                req.onreadystatechange = function () {
+                    // check if the request is complete and successful
+                    if (this.readyState === 4 && this.status === 200) {
+                        console.log("Request successful");
+                        // resolve the promise with the parsed JSON response
+                        // resolve -> function called when the promise is fulfilled successfully
+                        resolve(JSON.parse(this.responseText));
+                        // if the request is complete and NOT successful, handle the error
+                    } else if (this.readyState === 4 && this.status !== 200) {
+                        console.error("Request failed with status", this.status);
+                        // reject -> function called when the promise is rejected due to an error
+                        reject({ status: this.status, message: this.statusText });
+                    }
                 }
-            }
-            // send the request
-            req.send();
-            console.log("Request sent");
-        });
+                // send the request
+                req.send();
+                console.log("Request sent");
+            });
 
-        response.then(data => {
-            // .then is called when the promise is fulfilled successfully
-            const output = document.getElementById("output");
-            output.textContent = JSON.stringify(data, null, 2);
-        }).catch(error => {
-            // .catch is called when the promise is rejected due to an error
-            console.error("Error fetching trainers:", error);
-        })
+            response.then(data => {
+                // .then is called when the promise is fulfilled successfully
+                const output = document.getElementById("output");
+                output.textContent = JSON.stringify(data, null, 2);
+            }).catch(error => {
+                // .catch is called when the promise is rejected due to an error
+                console.error("Error fetching trainers:", error);
+            })
+        }
+
+        fetchTrainers();
     </script>
 </body>
 
