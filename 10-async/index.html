@@ -39,7 +39,7 @@
     </div>
     <script>
 
-        document.getElementById("trainerForm").addEventListener("submit", function (event) {
+        document.getElementById("trainerForm").addEventListener("submit", async function (event) {
             // disable the default form submission behavior
             // if you forget this, the form will submit and reload the page (cancelling any running JS)
             event.preventDefault();
@@ -51,27 +51,23 @@
             }
 
             console.log("DATA:", data);
-
-            // catch in fetch only triggers for network errors, not for HTTP errors like 404 or 500
-            fetch("http://localhost:3000/trainers", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(data)
-            }).then(response => {
-                if (response.status === 201) {
-                    return response.json();
-                } else throw new Error("HTTP error " + response.status);
-            })
-                .then(data => {
-                    debugger;
-                    console.log("Response data:", data);
+            try {
+                // catch in fetch only triggers for network errors, not for HTTP errors like 404 or 500
+                const response = await fetch("http://localhost:3000/trainers", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
                 })
-                .catch(error => {
-                    console.error("Error posting trainer:", error);
-                });
-
+                if (response.status === 201) {
+                    const data = await response.json();
+                    fetchTrainers();
+                    console.log("Response data:", data);
+                } else throw new Error("HTTP error " + response.status);
+            } catch (error) {
+                console.error("Error posting trainer:", error);
+            }
         });
 
         // when the page loads, fetch the trainers

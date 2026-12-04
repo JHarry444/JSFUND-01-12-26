@@ -35,6 +35,12 @@
       "age": "33",
       "specialism": "java",
       "id": 6
+    },
+    {
+      "name": "dev",
+      "age": "30",
+      "specialism": "devops",
+      "id": 7
     }
   ]
 }
