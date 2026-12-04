@@ -39,13 +39,14 @@
     </div>
     <script>
         // when the page loads, fetch the trainers
-
+        debugger;
         // create a new XMLHttpRequest object
         const req = new XMLHttpRequest();
         // configure the request (method, URL)
         req.open("GET", "http://localhost:3000/trainers");
         // create the response handler
         req.onreadystatechange = function () {
+            debugger;
             // check if the request is complete and successful
             if (this.readyState === 4 && this.status === 200) {
                 console.log("Request successful");
@@ -59,6 +60,7 @@
         }
         // send the request
         req.send();
+        console.log("Request sent");
     </script>
 </body>
 
